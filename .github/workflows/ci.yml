@@ -27,5 +27,5 @@ jobs:
           cache: maven
 
       - name: Build and run tests
-  working-directory: backend
-  run: bash ./mvnw -B verify
+        working-directory: backend
+        run: bash ./mvnw -B verify
