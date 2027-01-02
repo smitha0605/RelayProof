@@ -629,6 +629,7 @@ function IncidentDetailContent({ incidentId }: { incidentId: string }) {
       <div className="detail-grid">
         <section className="panel">
           <div className="section-heading"><div><p className="eyebrow">OVERVIEW</p><h2>Incident details</h2></div><StatusPill>{incident.status}</StatusPill></div>
+          {incident.ownerName && <p className="muted">Owner: <strong>{incident.ownerName}</strong></p>}
           <form className="stack-form" onSubmit={updateIncident}>
             <label>Title<input name="title" defaultValue={incident.title} required maxLength={180} /></label>
             <label>Description<textarea name="description" rows={4} maxLength={20000} defaultValue={incident.description} required /></label>

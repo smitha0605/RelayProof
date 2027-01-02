@@ -34,6 +34,8 @@ export interface Incident {
   createdBy: string
   createdAt: string
   updatedAt: string
+  ownerId?: string
+  ownerName?: string
 }
 
 export interface InvestigationEntry {
