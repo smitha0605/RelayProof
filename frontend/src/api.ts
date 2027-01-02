@@ -17,6 +17,14 @@ export interface Page<T> {
   size: number
 }
 
+// Mirrors IncidentStatus.canMoveTo on the server, which is what enforces the rule.
+export const nextStatuses = {
+  OPEN: ['INVESTIGATING'],
+  INVESTIGATING: ['RESOLVED'],
+  RESOLVED: ['CLOSED', 'INVESTIGATING'],
+  CLOSED: ['INVESTIGATING'],
+} as const
+
 export interface Incident {
   id: string
   title: string

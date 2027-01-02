@@ -15,6 +15,7 @@ import {
   type ManagedUser,
   type Page,
   type TeamMember,
+  nextStatuses,
 } from './api'
 import { useAuth } from './auth-context'
 import {
@@ -632,7 +633,7 @@ function IncidentDetailContent({ incidentId }: { incidentId: string }) {
             <label>Title<input name="title" defaultValue={incident.title} required maxLength={180} /></label>
             <label>Description<textarea name="description" rows={4} maxLength={20000} defaultValue={incident.description} required /></label>
             <div className="form-grid">
-              <label>Status<select name="status" defaultValue={incident.status}>{['OPEN', 'INVESTIGATING', 'RESOLVED', 'CLOSED'].map((value) => <option key={value}>{value}</option>)}</select></label>
+              <label>Status<select name="status" defaultValue={incident.status}>{[incident.status, ...nextStatuses[incident.status]].map((value) => <option key={value}>{value}</option>)}</select></label>
               <label>Severity<select name="severity" defaultValue={incident.severity}>{['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].map((value) => <option key={value}>{value}</option>)}</select></label>
             </div>
             <button className="secondary-button align-start" disabled={busy}>{busy ? 'Saving…' : 'Save incident'}</button>
