@@ -108,6 +108,15 @@ public class IncidentService {
             );
         }
 
+        if (request.status() != null
+                && !incident.getStatus().canMoveTo(request.status())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "An incident cannot move from " + incident.getStatus()
+                            + " to " + request.status()
+            );
+        }
+
         if (request.title() != null) {
             if (request.title().isBlank()) {
                 throw new ResponseStatusException(

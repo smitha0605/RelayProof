@@ -47,6 +47,8 @@ Create user request: `{ "fullName": "...", "email": "...", "role": "ENGINEER" }`
 
 Create request: `{ "title": "...", "description": "...", "severity": "HIGH" }`. Server sets ID, creator, OPEN status and timestamps.
 
+Allowed status changes: OPEN to INVESTIGATING, INVESTIGATING to RESOLVED, RESOLVED to CLOSED or INVESTIGATING, CLOSED to INVESTIGATING. Any other change returns 409.
+
 ## Investigation
 | Method | Path | Purpose |
 |---|---|---|
