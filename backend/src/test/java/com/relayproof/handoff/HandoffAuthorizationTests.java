@@ -19,6 +19,7 @@ import com.relayproof.investigation.repository.InvestigationEntryRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
@@ -102,6 +103,35 @@ class HandoffAuthorizationTests {
         );
 
         assertEquals(HttpStatus.CONFLICT, conflict.getStatusCode());
+    }
+
+    @Test
+    void acceptingMakesTheReceiverTheIncidentOwner() {
+        UUID teamId = UUID.randomUUID();
+        UUID handoffId = UUID.randomUUID();
+        UUID receiverId = UUID.randomUUID();
+        Incident incident = mock(Incident.class);
+        when(incident.getId()).thenReturn(UUID.randomUUID());
+        AppUser submitter = mock(AppUser.class);
+        AppUser receiver = mock(AppUser.class);
+        when(receiver.getId()).thenReturn(receiverId);
+        when(receiver.isActive()).thenReturn(true);
+        Team team = mock(Team.class);
+        when(team.getId()).thenReturn(teamId);
+        when(receiver.getTeam()).thenReturn(team);
+        when(incident.getTeam()).thenReturn(team);
+        Handoff handoff = new Handoff(incident, submitter, receiver);
+        // The database normally assigns the id.
+        ReflectionTestUtils.setField(handoff, "id", handoffId);
+        handoff.submit(20, java.util.Map.of(), Instant.now());
+        when(handoffRepository.findByIdAndIncidentTeamIdForUpdate(handoffId, teamId))
+                .thenReturn(Optional.of(handoff));
+        when(handoffRepository.saveAndFlush(handoff)).thenReturn(handoff);
+        when(appUserRepository.findById(receiverId)).thenReturn(Optional.of(receiver));
+
+        service.accept(principal(receiverId, teamId), handoffId, null);
+
+        verify(incident).changeOwner(receiver);
     }
 
     @Test

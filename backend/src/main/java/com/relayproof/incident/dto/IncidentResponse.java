@@ -14,6 +14,8 @@ public record IncidentResponse(
         IncidentSeverity severity,
         IncidentStatus status,
         UUID createdBy,
+        UUID ownerId,
+        String ownerName,
         Instant createdAt,
         Instant updatedAt
 ) {
@@ -25,6 +27,8 @@ public record IncidentResponse(
                 incident.getSeverity(),
                 incident.getStatus(),
                 incident.getCreatedBy().getId(),
+                incident.getOwner().getId(),
+                incident.getOwner().getFullName(),
                 incident.getCreatedAt(),
                 incident.getUpdatedAt()
         );

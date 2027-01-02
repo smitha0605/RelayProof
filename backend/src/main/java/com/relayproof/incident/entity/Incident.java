@@ -35,6 +35,10 @@ public class Incident {
     @JoinColumn(name = "created_by", nullable = false)
     private AppUser createdBy;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "owner_id", nullable = false)
+    private AppUser owner;
+
     @Column(name = "title", nullable = false, length = 180)
     private String title;
 
@@ -66,6 +70,7 @@ public class Incident {
             IncidentSeverity severity) {
         this.team = team;
         this.createdBy = createdBy;
+        this.owner = createdBy;
         this.title = title;
         this.description = description;
         this.severity = severity;
@@ -96,6 +101,14 @@ public class Incident {
 
     public AppUser getCreatedBy() {
         return createdBy;
+    }
+
+    public AppUser getOwner() {
+        return owner;
+    }
+
+    public void changeOwner(AppUser newOwner) {
+        this.owner = newOwner;
     }
 
     public String getTitle() {

@@ -199,6 +199,8 @@ public class HandoffService {
         requireSubmitted(handoff);
         AppUser actor = activeActor(principal);
         handoff.accept(Instant.now());
+        // Same transaction: the decision and the new owner are saved together or not at all.
+        handoff.getIncident().changeOwner(handoff.getReceiver());
         Handoff saved = handoffRepository.saveAndFlush(handoff);
         handoffEventRepository.save(new HandoffEvent(
                 saved,

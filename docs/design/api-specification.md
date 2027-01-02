@@ -49,6 +49,8 @@ Create request: `{ "title": "...", "description": "...", "severity": "HIGH" }`. 
 
 Allowed status changes: OPEN to INVESTIGATING, INVESTIGATING to RESOLVED, RESOLVED to CLOSED or INVESTIGATING, CLOSED to INVESTIGATING. Any other change returns 409.
 
+Incident responses include `ownerId` and `ownerName`. The creator is the first owner; accepting a handoff makes the receiver the owner.
+
 ## Investigation
 | Method | Path | Purpose |
 |---|---|---|
